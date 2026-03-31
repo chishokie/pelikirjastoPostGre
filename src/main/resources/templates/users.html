@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Game</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+    <header class="etusivu-header">
+        <img th:src="@{/images/logo.png}" alt="Logo" class="logo">
+        <nav class="etusivu-nav painikkeet"> 
+            <a th:href="@{/home}"class="korostus1">Etusivu</a>
+            <a th:href="@{/games}"class="korostus1">Pelikirjasto</a>
+            <a th:href="@{/gameInfo}"class="korostus1">Peli Info</a>
+            <a th:href="@{/users}"class="korostus">Käyttäjät</a>
+        </nav>
+        <nav class="signoutnappi painikkeet">
+            <a th:href="@{/logout}"class="signoutkorostus">Kirjaudu ulos</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="gamesotsikko">
+            <h1>Käyttäjät</h1>
+        </div>
+
+    <table>
+        <tr>
+            <th class="kategoriat">Käyttäjänimi</th>
+            <th class="kategoriat">Etunimi</th>
+            <th class="kategoriat">Sukunimi</th>
+            <th class="kategoriat">Syntymäaika</th>
+            <th class="kategoriat">Rooli</th>
+            <th></th>
+
+        </tr>
+        <tr th:each="user : ${users}">
+            <td th:text="${user.kayttajanimi}"></td>
+            <td th:text="${user.etunimi}"></td>
+            <td th:text="${user.sukunimi}"></td>
+            <td th:text="${#temporals.format(user.syntymaaika, 'dd.MM.yyyy')}"></td>
+            <td th:text="${user.rooli}"></td>
+        
+            <td>
+             <a th:href="@{/editUser/{id}(id=${user.id})}">
+              <input class="p-actionnappula" type="button" value="Muokkaa"></input>
+             </a>
+            </td>
+        </tr>
+     </table>
+     <div class="users-div">
+
+     </div>
+
+    </main>
+
+    <footer>
+        <div class="footer-div">
+            <div class="info">
+                <p class="footer-text" >Jee</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

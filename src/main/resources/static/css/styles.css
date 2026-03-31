@@ -1,0 +1,371 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+:root {
+    --primary: #4A3267;
+    --secondary: #DE638A;
+    --tertiary: #F7B9C4;
+    --quaternary: #F3D9E5;
+    --quinart: #C6BADE;
+    --senary: #342348;
+    --text: #291b38;
+    --error: #fa8383;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #fcfaff;
+    margin: 0;
+    padding: 0;
+    color: var(--text);
+}
+
+h1 {
+    text-align: center;
+    margin-block: 30px;
+}
+
+.etusivuotsikko {
+    margin-top: 60px;
+    margin-bottom: 40px;
+}
+
+.gamesotsikko {
+    margin-top: 40px;
+    margin-bottom: 50px;
+}
+
+.editgameotsikko {
+    margin-top: 50px;
+    margin-bottom: 50px;
+}
+
+.gameinfootsikko {
+    margin-top: 60px;
+    margin-bottom: 40px;
+}
+
+.usersotsikko {
+    margin-top: 60px;
+    margin-bottom: 40px;
+}
+
+.etusivu-header {
+    background-color: var(--primary);
+    font-size: 1em;
+    color: white;
+    width: 100%;
+    height: 7em; 
+    display: flex;
+    justify-content: flex-start;
+    padding: 0;
+    position: relative;
+}
+
+.etusivu-nav {
+    padding: 43px;
+}
+
+.painikkeet {
+    display: flex;
+    gap: 2em;
+    font-family: 'Poppins', sans-serif;
+    text-decoration: none;
+    font-size: large;
+    color: white;
+}
+
+.signoutkorostus {
+    display: flex;
+    font-family: 'Poppins', sans-serif;
+    text-decoration: none;
+    color: white;
+    text-decoration: none;
+    font-size: larger;
+}
+.signoutnappi {
+    display: flex;
+    justify-content: end;
+    text-align: end;
+    padding: 43px;
+    margin-left: auto;
+}
+.signoutkorostus:hover {
+    color: #8574a8;
+    text-decoration: none;
+}
+
+.footer-div {
+    background-color: var(--quinart);
+    width: 100%;
+    height: 200px; 
+}
+
+.info {
+    padding: 50px
+}
+
+.footer-text {
+    text-align: center;
+}
+
+.etusivu {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    margin-bottom: 100px;
+}
+
+.gameinfo {
+    display: flex;
+    justify-content: start;
+    align-items: start;
+    flex-direction: column;
+    margin-bottom: 100px;
+}
+
+.users {
+    display: flex;
+    justify-content: start;
+    align-items: start;
+    flex-direction: column;
+    margin-bottom: 100px;
+}
+
+
+
+.logo {
+    width: auto;
+    height: 5.5em;
+    margin-left: 2em;
+    padding: 10px
+}
+
+.logo2 {
+    width: 30em;
+    height: auto;
+}
+.korostus {
+    color: white;
+    text-decoration: none;
+    font-size: larger;
+}
+.korostus1 {
+    color: var(--quinart);
+    text-decoration: none;
+    font-size: larger;
+}
+
+.korostus:hover {
+    color: #8574a8;
+    text-decoration: none;
+}
+
+.korostus1:hover {
+    color: #8574a8;
+    text-decoration: none;
+}
+
+tr:nth-child(even) {
+    background-color: #FFFFFF;
+}
+
+tr:nth-child(odd) {
+    background-color: #faf0f6;
+}
+table {
+    width: 100%;
+    height: auto;
+    min-height: 150px;
+    border-collapse: collapse;
+    border-top: 2px solid var(--primary);
+    border-bottom: 2px solid var(--primary);
+
+}
+
+.games-div {
+    padding-inline: 70px;
+    margin-top: 15px;
+}
+
+td {
+    padding-inline: 70px;
+    padding-block: 20px;
+}
+
+.p-actionnappula {
+    text-decoration: none;
+    background-color: var(--quaternary);
+    padding: 3px;
+    padding-inline: 10px;
+    border: 1px solid;
+    border-radius: 15px;
+    border-color: var(--primary);
+    color: var(--primary);
+    font-weight: 600;
+    font-size: medium;
+    font-family: 'Poppins', sans-serif;
+}
+.p-actionnappula:hover {
+    color: var(--quinart);
+    border-color: var(--quinart);
+    box-shadow: 35;
+    box-shadow: 0 1px 10px rgba(0, 0, 0, 0.2);
+}
+
+.l-actionnappula {
+    text-decoration: none;
+    background-color: var(--quinart);
+    padding: 3px;
+    padding-inline: 10px;
+    border: 1px solid;
+    border-radius: 15px;
+    border-color: var(--primary);
+    color: var(--primary);
+    font-weight: 600;
+    font-size: medium;
+    font-family: 'Poppins', sans-serif;
+}
+.l-actionnappula:hover {
+    color: var(--quaternary);
+    border-color: var(--quaternary);
+    box-shadow: 0 1px 10px rgba(0, 0, 0, 0.2);
+}
+.error-korostus {
+    text-decoration: none;
+    background-color: var(--error);
+    padding: 3px;
+    padding-inline: 10px;
+    border: 1px solid;
+    border-radius: 15px;
+    border-color: var(--primary);
+    color: var(--primary);
+    font-weight: 600;
+    font-size: medium;
+    font-family: 'Poppins', sans-serif;
+}
+.error-korostus:hover {
+    color: var(--tertiary);
+    border-color: var(--tertiary);
+    box-shadow: 0 1px 10px rgba(0, 0, 0, 0.2);
+}
+
+.errorteksti {
+    color: var(--error)
+}
+
+.kategoriat {
+    text-align: start;
+    font-size: larger;
+    padding-inline: 70px;
+    padding-block: 20px;
+}
+
+.lomake {
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    margin-top: 50px;
+}
+.lomakeotsikko {
+    font-size: larger;
+    font-weight: 600;
+    margin-top: 10px;
+}
+.editgame-div {
+    padding-inline: 40%;
+    margin-bottom: 150px;
+}
+
+.games-div {
+    margin-bottom: 50px;
+}
+
+.tekstiboxi {
+    padding: 7px;
+    border-radius: 15px;
+    border-color: var(--quinart);
+    border: 1px solid;
+    font-family: 'Poppins', sans-serif;
+    font-size: medium;
+}
+.tekstiboxi:hover {
+    border-color: var(--primary);
+}
+.napit-div {
+    padding-top: 12px;
+}
+
+.linkit {
+    text-decoration: none;
+}
+
+.a, td {
+    text-decoration: none;
+}
+
+.index-nappulat {
+    display: flex;
+    justify-content: center;
+    padding-top: 40px;
+    padding-block: 30px;
+}
+
+.kirjautumisnappulat {
+    margin-inline: 10px;
+}
+
+.index-div {
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 70px;
+}
+
+.tietoteksti {
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+    padding-inline: 30%;
+    text-align: center;
+}
+
+.gameinfo {
+    padding-inline: 40%;
+    margin-bottom: 150px;
+}
+
+.dropdown {
+    padding: 7px;
+    border-radius: 15px;
+    border-color: var(--quinart);
+    border: 1px solid;
+    font-family: 'Poppins', sans-serif;
+    font-size: medium;
+}
+
+select {
+    margin-bottom: 10px;
+}
+
+.hakuboxi {
+    padding: 7px;
+    border-radius: 15px;
+    border-color: var(--quinart);
+    border: 1px solid;
+    font-family: 'Poppins', sans-serif;
+    font-size: medium;
+    width: 100%;
+}
+
+.users-div {
+    padding-inline: 70px;
+    margin-top: 100px;
+}
+
+.signin-div {
+    padding-inline: 70px;
+    margin-top: 300px;
+}

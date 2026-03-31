@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Game</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+    <header class="etusivu-header">
+        <img th:src="@{/images/logo.png}" alt="Logo" class="logo">
+        <nav class="etusivu-nav painikkeet"> 
+            <a th:href="@{/home}"class="korostus1">Etusivu</a>
+            <a th:href="@{/games}"class="korostus">Pelikirjasto</a>
+            <a th:href="@{/gameInfo}"class="korostus1">Peli Info</a>
+            <a th:href="@{/users}"class="korostus1">Käyttäjät</a>
+        </nav>
+        <nav class="signoutnappi painikkeet">
+            <a th:href="@{/logout}"class="signoutkorostus">Kirjaudu ulos</a>
+        </nav>
+    </header>
+    
+    <div class="editgameotsikko">
+        <h1>Muokkaa käyttäjää</h1>
+    </div>
+    <div class="editgame-div">
+        <form class="lomake" th:object="${user}" th:action="@{/saveUser}" method="post">
+            <input type="hidden" th:field="*{id}" />
+
+            <label class="lomakeotsikko" for="kayttajanimi">Käyttäjänimi*</label>
+            <input class="tekstiboxi" type="text" id="kayttajanimi" th:field="*{kayttajanimi}"/>
+            <div class="errorteksti" th:if="${#fields.hasErrors('kayttajanimi')}" th:errors="*{kayttajanimi}"></div>
+            
+            <label class="lomakeotsikko" for="salasana">Salasana*</label>
+            <input class="tekstiboxi" type="text" id="salasana" th:field="*{salasana}"/>
+            <div class="errorteksti" th:if="${#fields.hasErrors('salasana')}" th:errors="*{salasana}"></div>
+
+            <label class="lomakeotsikko" for="etunimi">Etunimi*</label>
+            <input class="tekstiboxi" type="text" id="etunimi" th:field="*{etunimi}"/>
+            <div class="errorteksti" th:if="${#fields.hasErrors('etunimi')}" th:errors="*{etunimi}"></div>
+
+            <label class="lomakeotsikko" for="sukunimi" >Sukunimi*</label>
+            <input class="tekstiboxi" type="text" id="sukunimi" th:field="*{sukunimi}"/>
+            <div class="errorteksti" th:if="${#fields.hasErrors('sukunimi')}" th:errors="*{sukunimi}"></div>
+
+            <label class="lomakeotsikko" for="syntymaaika">Syntymäaika*</label>
+            <input class="tekstiboxi" type="date" id="syntymaaika" th:field="*{syntymaaika}"/>
+            <div class="errorteksti" th:if="${#fields.hasErrors('syntymaaika')}" th:errors="*{syntymaaika}"></div>
+
+            <label class="lomakeotsikko" for="rooli">Rooli*</label>
+            <input class="tekstiboxi" type="text" id="rooli" th:field="*{rooli}"/>
+            <div class="errorteksti" th:if="${#fields.hasErrors('rooli')}" th:errors="*{rooli}"></div>
+
+        <div class="napit-div">
+            <input class="p-actionnappula" type="submit" value="Tallenna"></input>
+            <input class="l-actionnappula" type="reset" value="Tyhjennä"></input>
+            <a class="linkit" th:href="@{/users}">
+                <input class="error-korostus" type="button" value="Peruuta"></input>
+        </div>
+        </form>
+    </div>
+
+    <footer>
+        <div class="footer-div">
+            <div class="info">
+                <p class="footer-text" >Jee</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
