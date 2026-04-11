@@ -1,149 +1,142 @@
 package harjoitustyo.pelikirjasto.web;
 
+import java.util.HashSet;
+import java.util.Set;
+import java.util.stream.Collectors;
+
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.GetMapping;
 
-import jakarta.validation.Valid;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
+import harjoitustyo.pelikirjasto.domain.AppUser;
+import harjoitustyo.pelikirjasto.domain.AppUserRepository;
 import harjoitustyo.pelikirjasto.domain.Game;
 import harjoitustyo.pelikirjasto.domain.GameRepository;
-import harjoitustyo.pelikirjasto.domain.User;
-import harjoitustyo.pelikirjasto.domain.UserRepository;
-import harjoitustyo.pelikirjasto.domain.LoginForm;
+import harjoitustyo.pelikirjasto.domain.Genre;
+import harjoitustyo.pelikirjasto.domain.GenreRepository;
+import jakarta.validation.Valid;
 
 @Controller
 public class GameController {
     
     private final GameRepository gameRepository;
-    private final UserRepository userRepository;
+    private final GenreRepository genreRepository;
+    private final AppUserRepository userRepository;
 
-    public GameController(GameRepository gameRepository, UserRepository userRepository) {
+
+    public GameController(GameRepository gameRepository, GenreRepository genreRepository, AppUserRepository userRepository) {
         this.gameRepository = gameRepository;
+        this.genreRepository = genreRepository;
         this.userRepository = userRepository;
     }
 
+    // Etusivu
     @GetMapping({"/", "/home"})
-    public String home(@RequestParam(name = "nimi", required = false) String etunimi, Model model) {
-        model.addAttribute("etunimi", etunimi);
+    public String home(Model model) {
+        String username = SecurityContextHolder.getContext().getAuthentication().getName();
+        
+        // Hakee olemassa olevaa käyttäjää
+        AppUser user = userRepository.findByKayttajanimi(username);
+        
+        // Nimen näyttö
+        if (user != null) {
+            model.addAttribute("etunimi", user.getEtunimi());
+        }
+
         return "home";
     }
 
+    // Lista peleistä
     @GetMapping("/games")
     public String gameList(Model model) { 
         model.addAttribute("games", gameRepository.findAll());
-        return "games" ;
+        return "games";
     }
     
+    // Lomake uuden pelin lisäämiseen
     @GetMapping("/addGame")
     public String addGameForm(Model model) {
         model.addAttribute("game", new Game());
+        model.addAttribute("genres", genreRepository.findAll());
         return "addGame";
     }
 
-   @PostMapping("/saveGame")
-    public String saveGame(@Valid @ModelAttribute Game game, BindingResult bindingResult) {
-
-        if (bindingResult.hasErrors()) {
+    // Tallennetaan uusi peli
+    @PostMapping("/saveGame")
+    public String saveGame(@Valid @ModelAttribute Game game, BindingResult result, Model model) {
+        
+        // Genre kentän validointi
+        if (game.getGenretIds() == null || game.getGenretIds().isEmpty()) {
+            model.addAttribute("errorMessage", "Valitse vähintään yksi genre");
+            model.addAttribute("game", game);
+            model.addAttribute("genres", genreRepository.findAll());
+            return "addGame";
+        }
+        
+        // Muiden kenttien validointi
+        if (result.hasErrors()) {
+            model.addAttribute("game", game);
+            model.addAttribute("genres", genreRepository.findAll());
             return "addGame";
         }
 
+        // 
+        Set<Genre> selectedGenres = new HashSet<>();
+        for (Long id : game.getGenretIds()) {
+            genreRepository.findById(id).ifPresent(selectedGenres::add);
+        }
+        game.setGenret(selectedGenres);
+
+        // Peli tallennetaan
         gameRepository.save(game);
         return "redirect:/games";
     }
 
+    // Poistetaan peli, vain ADMINille ja MODERATORille
+    @PreAuthorize("hasAnyRole('ADMIN', 'MODERATOR')")
     @GetMapping("/deleteGame/{id}")
     public String deleteGame(@PathVariable Long id) {
         gameRepository.deleteById(id);
         return "redirect:/games";
     }
 
+    // Muokkaa peliä, vain ADMINille ja MODERATORille
+    @PreAuthorize("hasAnyRole('ADMIN', 'MODERATOR')")
     @GetMapping("/editGame/{id}")
     public String editGame(@PathVariable Long id, Model model) {
         Game game = gameRepository.findById(id).orElseThrow();
+        
+        // 
+        Set<Long> ids = game.getGenret().stream()
+                            .map(Genre::getId)
+                            .collect(Collectors.toSet());
+        game.setGenretIds(ids);
+        
         model.addAttribute("game", game);
+        model.addAttribute("genres", genreRepository.findAll());
         return "editGame";
     }
 
+    // Hae pelejä tietokannasta
     @GetMapping("/gameInfo")
-    public String gameInfo(Model model) {
+    public String gameInfo(@RequestParam(name = "gameId", required = false) Long gameId, Model model) {
+        
         model.addAttribute("games", gameRepository.findAll());
+
+        if (gameId != null) {
+            Game selectedGame = gameRepository.findById(gameId).orElse(null);
+            model.addAttribute("selectedGame", selectedGame);
+        }
+
         return "gameInfo";
-    }
-
-    @GetMapping("/users")
-    public String users(Model model) {
-        model.addAttribute("users", userRepository.findAll());
-        return "users";
-    }
-
-    @GetMapping("/editUser/{id}")
-        public String editUser(@PathVariable Long id, Model model) {
-        model.addAttribute("user", userRepository.findById(id).orElseThrow());
-        return "editUser";
-    }
-
-    @PostMapping("/saveUser")
-    public String saveUser(@Valid @ModelAttribute User user, BindingResult result) {
-        if (result.hasErrors()) {
-            return "editUser";
-        }
-
-        userRepository.save(user);
-        return "redirect:/users";
-    }
-
-    @GetMapping("/signup")
-    public String signUpForm(Model model) {
-        model.addAttribute("user", new User());
-        return "signUp";
-    }
-
-    @PostMapping("/register")
-    public String registerUser(@Valid @ModelAttribute User user, BindingResult result) {
-        if (result.hasErrors()) {
-            return "signUp";
-        }
-
-        userRepository.save(user);
-        return "redirect:/home";
-    }
-
-    @GetMapping("/signin")
-    public String signIn(Model model) {
-        model.addAttribute("loginForm", new LoginForm());
-        return "signIn";
-    }
-
-    @PostMapping("/login")
-    public String login(@Valid @ModelAttribute("loginForm") LoginForm form,
-                        BindingResult result,
-                        Model model) {
-
-        if (result.hasErrors()) {
-            return "signIn";
-        }
-
-        for (User user : userRepository.findAll()) {
-            if (user.getKayttajanimi().equals(form.getKayttajanimi())
-                    && user.getSalasana().equals(form.getSalasana())) {
-                return "redirect:/home";
-            }
-        }
-
-        model.addAttribute("loginError", "Unohditko salasanasi?");
-        return "signIn";
-    }
-
-    @GetMapping("/index")
-    public String index() {
-        return "index";
-    }
-
-    @GetMapping("/logout")
-    public String logout() {
-        return "redirect:/index";
     }
   
 }

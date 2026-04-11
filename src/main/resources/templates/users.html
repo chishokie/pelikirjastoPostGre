@@ -1,30 +1,40 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org"
+    xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
 <head>
-    <title>Game</title>
+    
+    <title>Käyttäjät</title>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
     <link rel="stylesheet" th:href="@{/css/styles.css}">
+
 </head>
+
 <body>
+
     <header class="etusivu-header">
+
         <img th:src="@{/images/logo.png}" alt="Logo" class="logo">
+        
         <nav class="etusivu-nav painikkeet"> 
-            <a th:href="@{/home}"class="korostus1">Etusivu</a>
-            <a th:href="@{/games}"class="korostus1">Pelikirjasto</a>
-            <a th:href="@{/gameInfo}"class="korostus1">Peli Info</a>
-            <a th:href="@{/users}"class="korostus">Käyttäjät</a>
+            <a th:href="@{/home}" class="korostus1">Etusivu</a>
+            <a th:href="@{/games}" class="korostus1">Pelikirjasto</a>
+            <a th:href="@{/gameInfo}" class="korostus1">Peli Info</a>
+            <a sec:authorize="hasRole('ADMIN')" th:href="@{/users}" class="korostus">Käyttäjät</a>
         </nav>
+
         <nav class="signoutnappi painikkeet">
-            <a th:href="@{/logout}"class="signoutkorostus">Kirjaudu ulos</a>
+            <a th:href="@{/logout}" class="signoutkorostus">Kirjaudu ulos</a>
         </nav>
+
     </header>
 
     <main>
-        <div class="gamesotsikko">
-            <h1>Käyttäjät</h1>
-        </div>
+        
+      <div class="gamesotsikko"><h1>Käyttäjät</h1></div>
 
-    <table>
+      <table>
+
         <tr>
             <th class="kategoriat">Käyttäjänimi</th>
             <th class="kategoriat">Etunimi</th>
@@ -32,35 +42,46 @@
             <th class="kategoriat">Syntymäaika</th>
             <th class="kategoriat">Rooli</th>
             <th></th>
+            <th></th>
 
         </tr>
+
         <tr th:each="user : ${users}">
             <td th:text="${user.kayttajanimi}"></td>
             <td th:text="${user.etunimi}"></td>
             <td th:text="${user.sukunimi}"></td>
             <td th:text="${#temporals.format(user.syntymaaika, 'dd.MM.yyyy')}"></td>
-            <td th:text="${user.rooli}"></td>
+            <td th:text="${user.rooli.roleName}"></td>
         
             <td>
-             <a th:href="@{/editUser/{id}(id=${user.id})}">
-              <input class="p-actionnappula" type="button" value="Muokkaa"></input>
-             </a>
+             <a th:href="@{/editUser/{id}(id=${user.id})}" class="p-actionnappula">Muokkaa</a>
+            </td>
+            
+            <td>
+             <a th:href="@{/deleteUser/{id}(id=${user.id})}" class="error-korostus">Poista</a>
             </td>
         </tr>
-     </table>
-     <div class="users-div">
 
-     </div>
+      </table>
+
+      <div class="users-div">
+
+      </div>
 
     </main>
 
     <footer>
+
         <div class="footer-div">
+
             <div class="info">
-                <p class="footer-text" >Jee</p>
+                <p class="footer-text" >Pelikirjasto johon voi lisätä pelaamiaan pelejä!</p>
             </div>
+
         </div>
+
     </footer>
 
 </body>
+
 </html>

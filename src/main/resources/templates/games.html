@@ -1,28 +1,39 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org"
+    xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
 <head>
-    <title>Games</title>
+    
+    <title>Pelit</title>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
     <link rel="stylesheet" th:href="@{/css/styles.css}">
+
 </head>
+
 <body>
+    
     <header class="etusivu-header">
+        
         <img th:src="@{/images/logo.png}" alt="Logo" class="logo">
+        
         <nav class="etusivu-nav painikkeet"> 
-            <a th:href="@{/home}"class="korostus1">Etusivu</a>
-            <a th:href="@{/games}"class="korostus">Pelikirjasto</a>
-            <a th:href="@{/gameInfo}"class="korostus1">Peli Info</a>
-            <a th:href="@{/users}"class="korostus1">Käyttäjät</a>
+            <a th:href="@{/home}" class="korostus1">Etusivu</a>
+            <a th:href="@{/games}" class="korostus">Pelikirjasto</a>
+            <a th:href="@{/gameInfo}" class="korostus1">Peli Info</a>
+            <a sec:authorize="hasRole('ADMIN')" th:href="@{/users}" class="korostus1">Käyttäjät</a>
         </nav>
+        
         <nav class="signoutnappi painikkeet">
-            <a th:href="@{/logout}"class="signoutkorostus">Kirjaudu ulos</a>
+            <a th:href="@{/logout}" class= "signoutkorostus">Kirjaudu ulos</a>
         </nav>
+
     </header>
     
-    <div class="gamesotsikko">
-        <h1>Pelit</h1>
-    </div>
-     <table>
+    <main>
+      <div class="gamesotsikko"><h1>Pelit</h1></div>
+
+      <table>
+
         <tr>
             <th class="kategoriat">Nimi</th>
             <th class="kategoriat">Kehittäjä</th>
@@ -31,41 +42,44 @@
             <th class="kategoriat">Julkaisupäivä</th>
             <th></th>
             <th></th>
-
         </tr>
+
         <tr th:each="game : ${games}">
             <td th:text="${game.nimi}"></td>
             <td th:text="${game.kehittaja}"></td>
             <td th:text="${game.julkaisija}"></td>
-            <td th:text="${game.genre}"></td>
+            <td th:text="${game.genretNames}"></td>
             <td th:text="${#temporals.format(game.julkaisupaiva, 'dd.MM.yyyy')}"></td>
         
-            <td>
-             <a th:href="@{/editGame/{id}(id=${game.id})}">
-              <input class="p-actionnappula" type="button" value="Muokkaa"></input>
-             </a>
+            <td sec:authorize="hasAnyRole('ADMIN', 'MODERATOR')">
+                <a th:href="@{/editGame/{id}(id=${game.id})}" class="p-actionnappula">Muokkaa</a>
             </td>
-            <td>
-             <a th:href="@{/deleteGame/{id}(id=${game.id})}">
-              <input class="l-actionnappula" type="button" value="Poista"></input>
-             </a>
+            
+            <td sec:authorize="hasAnyRole('ADMIN', 'MODERATOR')">
+                <a th:href="@{/deleteGame/{id}(id=${game.id})}" class="error-korostus">Poista</a>
             </td>
         </tr>
-     </table>
-     <div class="games-div">
-      <a th:href="@{/addGame}">
-        <input class="p-actionnappula" type="button" value="Lisää peli"></input>
-      </a>
-     </div>
 
+     </table>
+
+      <div class="games-div">
+        <a th:href="@{/addGame}" class="l-actionnappula">Lisää peli</a>
+      </div>
+
+    </main>
 
      <footer>
+
         <div class="footer-div">
+
             <div class="info">
-                <p class="footer-text" >Jee</p>
+                <p class="footer-text" >Pelikirjasto johon voi lisätä pelaamiaan pelejä!</p>
             </div>
+
         </div>
+
     </footer>
 
 </body>
+
 </html>

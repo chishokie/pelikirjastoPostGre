@@ -1,28 +1,40 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org"
+    xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+    
 <head>
-    <title>Game</title>
+
+    <title>Lisää peli</title>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
     <link rel="stylesheet" th:href="@{/css/styles.css}">
+
 </head>
+
 <body>
+
     <header class="etusivu-header">
+        
         <img th:src="@{/images/logo.png}" alt="Logo" class="logo">
+       
         <nav class="etusivu-nav painikkeet"> 
-            <a th:href="@{/home}"class="korostus1">Etusivu</a>
-            <a th:href="@{/games}"class="korostus">Pelikirjasto</a>
-            <a th:href="@{/gameInfo}"class="korostus1">Peli Info</a>
-            <a th:href="@{/users}"class="korostus1">Käyttäjät</a>
+            <a th:href="@{/home}" class="korostus1">Etusivu</a>
+            <a th:href="@{/games}" class="korostus">Pelikirjasto</a>
+            <a th:href="@{/gameInfo}" class="korostus1">Peli Info</a>
+            <a sec:authorize="hasRole('ADMIN')" th:href="@{/users}" class="korostus1">Käyttäjät</a>
         </nav>
+
         <nav class="signoutnappi painikkeet">
-            <a th:href="@{/logout}"class="signoutkorostus">Kirjaudu ulos</a>
+            <a th:href="@{/logout}" class="signoutkorostus">Kirjaudu ulos</a>
         </nav>
+
     </header>
+
+    <main>
     
-    <div class="editgameotsikko">
-        <h1>Lisää peli</h1>
-    </div>
-    <div class="editgame-div">
+      <div class="editgameotsikko"><h1>Lisää peli</h1></div>
+
+      <div class="editgame-div">
+        
         <form class="lomake" th:object="${game}" th:action="@{/saveGame}" method="post">
             
             <label class="lomakeotsikko" for="nimi">Nimi*</label>
@@ -37,29 +49,42 @@
             <input class="tekstiboxi" type="text" id="julkaisija" th:field="*{julkaisija}"/>
             <div class="errorteksti" th:if="${#fields.hasErrors('julkaisija')}" th:errors="*{julkaisija}"></div>
 
-            <label class="lomakeotsikko" for="genre">Genre*</label>
-            <input class="tekstiboxi" type="text" id="genre" th:field="*{genre}"/>
-            <div class="errorteksti" th:if="${#fields.hasErrors('genre')}" th:errors="*{genre}"></div>
+            <label class="lomakeotsikko" for="genre">Genre/genret*</label>
+            <select multiple class="hakuboxi2" th:field="*{genretIds}">                 
+                <option th:each="genre : ${genres}" th:value="${genre.id}" th:text="${genre.genreName}"></option>
+            </select>
+            <div class="errorteksti" th:if="${errorMessage}" th:text="${errorMessage}"></div>
 
             <label class="lomakeotsikko" for="julkaisupaiva">Julkaisupäivä*</label>
             <input class="tekstiboxi" type="date" id="julkaisupaiva" th:field="*{julkaisupaiva}"/>
             <div class="errorteksti" th:if="${#fields.hasErrors('julkaisupaiva')}" th:errors="*{julkaisupaiva}"></div>
-        <div class="napit-div">
-            <input class="p-actionnappula" type="submit" value="Lisää"></input>
-            <input class="l-actionnappula" type="reset" value="Tyhjennä"></input>
-            <a class="linkit" th:href="@{/games}">
-                <input class="error-korostus" type="button" value="Peruuta"></input>
-        </div>
+        
+          <div class="napit-div">
+
+            <input class="l-actionnappula" type="submit" value="Lisää"></input>
+            <input class="p-actionnappula" type="reset" value="Tyhjennä"></input>
+            <a class="error-korostus" th:href="@{/games}">Peruuta</a>
+          
+          </div>
+
         </form>
-    </div>
+
+      </div>
+
+    </main>
 
     <footer>
+
         <div class="footer-div">
+
             <div class="info">
-                <p class="footer-text" >Jee</p>
+                <p class="footer-text" >Pelikirjasto johon voi lisätä pelaamiaan pelejä!</p>
             </div>
+
         </div>
+
     </footer>
 
 </body>
+
 </html>

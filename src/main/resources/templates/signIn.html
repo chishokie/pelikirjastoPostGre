@@ -1,48 +1,62 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
+
 <head>
-    <title>Game</title>
+
+    <title>Kirjaudu sisään</title>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
     <link rel="stylesheet" th:href="@{/css/styles.css}">
+
 </head>
+
 <body>
+
     <header class="etusivu-header">
         <img th:src="@{/images/logo.png}" alt="Logo" class="logo">
     </header>
-    
-    <div class="editgameotsikko">
-        <h1>Kirjaudu sisään</h1>
-    </div>
-    <div class="editgame-div">
-        <form class="lomake" th:object="${loginForm}" th:action="@{/login}" method="post">
+
+    <main>
+      <div class="signinotsikko"><h1>Kirjaudu sisään</h1></div>
+
+      <div class="signinlomake-div">
+
+        <form class="lomake" th:action="@{/signin}" method="post">
 
             <label class="lomakeotsikko" for="kayttajanimi">Käyttäjänimi*</label>
-            <input class="tekstiboxi" type="text" id="kayttajanimi" th:field="*{kayttajanimi}"/>
-            <div class="errorteksti" th:if="${#fields.hasErrors('kayttajanimi')}" th:errors="*{kayttajanimi}"></div>
+            <input class="tekstiboxi" type="text" name="username"/>
             
             <label class="lomakeotsikko" for="salasana">Salasana*</label>
-            <input class="tekstiboxi" type="text" id="salasana" th:field="*{salasana}"/>
-            <div class="errorteksti" th:if="${#fields.hasErrors('salasana')}" th:errors="*{salasana}"></div>
-        
+            <input class="tekstiboxi" type="password" name="password"/>
+            
+            <div th:if="${loginError}" class="e" th:text="${loginError}"></div>
+
             <div class="napit-div">
-            <input class="p-actionnappula" type="submit" value="Kirjaudu"></input>
-            <a class="linkit" th:href="@{/index}">
-                <input class="error-korostus" type="button" value="Takaisin"></input>
-        </div>
+                <input class="l-actionnappula" type="submit" value="Kirjaudu"></input>
+                <a class="linkit error-korostus" th:href="@{/index}">Takaisin</a>
+            </div>
+
         </form>
-    </div>
+        
+      </div>
 
-    <div class="signin-div">
+      <div class="signin-div">
 
-    </div>
+      </div>
+
+    </main>
 
     <footer>
+
         <div class="footer-div">
+
             <div class="info">
-                <p class="footer-text" >Jee</p>
+                <p class="footer-text" >Pelikirjasto johon voi lisätä pelaamiaan pelejä!</p>
             </div>
+
         </div>
+
     </footer>
 
 </body>
+
 </html>

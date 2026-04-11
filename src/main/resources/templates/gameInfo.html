@@ -1,60 +1,75 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org"
+    xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
 <head>
-    <title>Game</title>
+
+    <title>Peli info</title>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
     <link rel="stylesheet" th:href="@{/css/styles.css}">
+
 </head>
+
 <body>
+
     <header class="etusivu-header">
+
         <img th:src="@{/images/logo.png}" alt="Logo" class="logo">
+        
         <nav class="etusivu-nav painikkeet"> 
-            <a th:href="@{/home}"class="korostus1">Etusivu</a>
-            <a th:href="@{/games}"class="korostus1">Pelikirjasto</a>
-            <a th:href="@{/gameInfo}"class="korostus">Peli Info</a>
-            <a th:href="@{/users}"class="korostus1">Käyttäjät</a>
+            <a th:href="@{/home}" class="korostus1">Etusivu</a>
+            <a th:href="@{/games}" class="korostus1">Pelikirjasto</a>
+            <a th:href="@{/gameInfo}" class="korostus">Peli Info</a>
+            <a sec:authorize="hasRole('ADMIN')" th:href="@{/users}" class="korostus1">Käyttäjät</a>
         </nav>
+        
         <nav class="signoutnappi painikkeet">
-            <a th:href="@{/logout}"class="signoutkorostus">Kirjaudu ulos</a>
+            <a th:href="@{/logout}" class="signoutkorostus">Kirjaudu ulos</a>
         </nav>
+
     </header>
 
     <main>
-        <div class="gameinfootsikko">
-            <h1>Opi peleistä</h1>
-        </div>
 
-        <form class="gameinfo" >
-            <select class="hakuboxi" name="gameId" th:object="${game}" method="post">
-                        
+      <div class="gemeinfosivu">
+
+      <div class="gameinfootsikko"><h1>Opi peleistä</h1></div>
+
+        <form class="gameinfo" th:action="@{/gameInfo}" method="get">
+            
+            <select class="hakuboxi" name="gameId">
                 <option class="dropdown" value="">Valitse peli</option >
                 <option th:each="game : ${games}" th:value="${game.id}" th:text="${game.nimi}"></option>
-
             </select>
             
-            <div class="hae-div">
-                    <input class="p-actionnappula" type="submit" value="Hae"></input>
-            </div>
-
+            <div class="hae-div"><input class="l-actionnappula" type="submit" value="Hae"/></div>
+ 
             <div th:if="${selectedGame != null}" class="game-details">
                 <h2 th:text="${selectedGame.nimi}"></h2>
                 <p><b>Kehittäjä:</b> <span th:text="${selectedGame.kehittaja}"></span></p>
                 <p><b>Julkaisija:</b> <span th:text="${selectedGame.julkaisija}"></span></p>
-                <p><b>Genre:</b> <span th:text="${selectedGame.genre}"></span></p>
-                <p><b>Julkaisupäivä:</b> <span th:text="${selectedGame.julkaisupaiva}"></span></p>
+                <p><b>Genre:</b> <span th:text="${selectedGame.genretNames}"></span></p>
+                <p><b>Julkaisupäivä:</b> <span th:text="${#temporals.format(selectedGame.julkaisupaiva, 'dd.MM.yyyy')}"></span></p>
             </div>
-
+            
         </form>
+
+      </div>
 
     </main>
 
     <footer>
+
         <div class="footer-div">
+
             <div class="info">
-                <p class="footer-text" >Jee</p>
+                <p class="footer-text" >Pelikirjasto johon voi lisätä pelaamiaan pelejä!</p>
             </div>
+
         </div>
+
     </footer>
 
 </body>
+
 </html>

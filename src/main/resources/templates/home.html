@@ -1,25 +1,36 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org"
+    xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
 <head>
-    <title>Game</title>
+
+    <title>Etusivu</title>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
     <link rel="stylesheet" th:href="@{/css/styles.css}">
+
 </head>
+
 <body>
+
     <header class="etusivu-header">
+        
         <img th:src="@{/images/logo.png}" alt="Logo" class="logo">
+        
         <nav class="etusivu-nav painikkeet"> 
-            <a th:href="@{/home}"class="korostus">Etusivu</a>
-            <a th:href="@{/games}"class="korostus1">Pelikirjasto</a>
-            <a th:href="@{/gameInfo}"class="korostus1">Peli Info</a>
-            <a th:href="@{/users}"class="korostus1">Käyttäjät</a>
+            <a th:href="@{/home}" class="korostus">Etusivu</a>
+            <a th:href="@{/games}" class="korostus1">Pelikirjasto</a>
+            <a th:href="@{/gameInfo}" class="korostus1">Peli Info</a>
+            <a sec:authorize="hasRole('ADMIN')" th:href="@{/users}" class="korostus1">Käyttäjät</a>
         </nav>
+        
         <nav class="signoutnappi painikkeet">
-            <a th:href="@{/logout}"class="signoutkorostus">Kirjaudu ulos</a>
+            <a th:href="@{/logout}" class="signoutkorostus">Kirjaudu ulos</a>
         </nav>
+    
     </header>
 
     <main>
+        
         <div class="etusivuotsikko">
             <h1>Tervetuloa pelikirjastoon <span th:text="${etunimi}"></span>!</h1>
         </div>
@@ -28,15 +39,21 @@
             <p>Tällä sivulla voit lisätä pelattuja pelejäsi pelikirjastoon.</p>
             <img th:src="@{/images/logo.png}" alt="Logo" class="logo2">
         </div>
+
     </main>
 
     <footer>
+
         <div class="footer-div">
+
             <div class="info">
-                <p class="footer-text" >Jee</p>
+                <p class="footer-text" >Pelikirjasto johon voi lisätä pelaamiaan pelejä!</p>
             </div>
+
         </div>
+
     </footer>
 
 </body>
+
 </html>

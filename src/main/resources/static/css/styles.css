@@ -9,6 +9,7 @@
     --senary: #342348;
     --text: #291b38;
     --error: #fa8383;
+    --green: #63a860;
 }
 
 body {
@@ -35,13 +36,12 @@ h1 {
 }
 
 .editgameotsikko {
-    margin-top: 50px;
-    margin-bottom: 50px;
+    margin-block: 50px;
 }
 
 .gameinfootsikko {
-    margin-top: 60px;
-    margin-bottom: 40px;
+    margin-top: 70px;
+    margin-bottom: 70px;
 }
 
 .usersotsikko {
@@ -106,6 +106,7 @@ h1 {
 
 .footer-text {
     text-align: center;
+    color: var(--text);
 }
 
 .etusivu {
@@ -277,6 +278,20 @@ td {
     margin-bottom: 150px;
 }
 
+.signinotsikko {
+    margin-block: 80px;
+}
+
+.signinlomake-div {
+    padding-inline: 40%;
+    margin-top: 100px;
+    margin-bottom: 300px;
+}
+
+.signupotsikko {
+    margin-top: 60px;
+}
+
 .games-div {
     margin-bottom: 50px;
 }
@@ -307,12 +322,13 @@ td {
 .index-nappulat {
     display: flex;
     justify-content: center;
-    padding-top: 40px;
+    padding-top: 0%;
     padding-block: 30px;
 }
 
 .kirjautumisnappulat {
     margin-inline: 10px;
+    margin-block: 0%;
 }
 
 .index-div {
@@ -346,12 +362,22 @@ td {
     font-size: medium;
 }
 
-select {
-    margin-bottom: 10px;
-}
-
 .hakuboxi {
     padding: 7px;
+    margin-bottom: 0px;
+    border-radius: 15px;
+    border-color: var(--quinart);
+    border: 1px solid;
+    font-family: 'Poppins', sans-serif;
+    font-size: medium;
+    width: 100%;
+    margin-bottom: 10px;
+
+}
+
+.hakuboxi2 {
+    padding: 7px;
+    margin: 0px;
     border-radius: 15px;
     border-color: var(--quinart);
     border: 1px solid;
@@ -368,4 +394,28 @@ select {
 .signin-div {
     padding-inline: 70px;
     margin-top: 300px;
+}
+
+.game-details {
+    margin-top: 40px;
+}
+
+.gemeinfosivu {
+    min-height: 650px;
+}
+
+.e {
+    color: var(--error);
+    margin-top: 7px;
+}
+
+.kirjattuulos-teksti {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    margin-top: 50px;
+    margin-bottom: 20px;
+    font-size: larger;
+    color: var(--green)
 }

@@ -1,45 +1,54 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
+
 <head>
-    <title>Game</title>
+
+    <title>Aloitussivu</title>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
     <link rel="stylesheet" th:href="@{/css/styles.css}">
+
 </head>
+
 <body>
+
     <header class="etusivu-header">
         <img th:src="@{/images/logo.png}" alt="Logo" class="logo">
     </header>
 
     <main>
+
         <div class="gameinfootsikko">
             <h1>Kirjaudu sisään pelikirjastoon</h1>
         </div>
 
         <p class="tietoteksti">Kirjaudu sisään lisätäksesi pelejä pelikirjastoon. Voit myös luoda tilin jos sinulla ei ole tiliä</p>
-
+        
+        <p th:if="${logoutMessage}" th:text="${logoutMessage}" class="kirjattuulos-teksti"></p>
+        <p th:if="${successMessage}" th:text="${successMessage}" class="kirjattuulos-teksti"></p>
+        
         <div class="index-nappulat" >
-            <a th:href="@{/signin}">
-                <input class="p-actionnappula kirjautumisnappulat" type="button" value="Kirjaudu sisään">
-            </a>
-
-            <a th:href="@{/signup}">
-                <input class="l-actionnappula kirjautumisnappulat" type="button" value="Luo tili">
-            </a>
+            <a th:href="@{/signin}" class="p-actionnappula kirjautumisnappulat">Kirjaudu sisään</a>
+            <a th:href="@{/signup}" class="l-actionnappula kirjautumisnappulat">Luo tili</a>
         </div>
 
         <div class="index-div">
-         <img th:src="@{/images/logo.png}" alt="Logo" class="logo2">
+            <img th:src="@{/images/logo.png}" alt="Logo" class="logo2">
         </div>
 
     </main>
 
     <footer>
+
         <div class="footer-div">
+
             <div class="info">
-                <p class="footer-text" >Jee</p>
+                <p class="footer-text" >Pelikirjasto johon voi lisätä pelaamiaan pelejä!</p>
             </div>
+
         </div>
+
     </footer>
 
 </body>
+
 </html>
