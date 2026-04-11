@@ -53,7 +53,7 @@
             <select multiple class="hakuboxi2" th:field="*{genretIds}">                 
                 <option th:each="genre : ${genres}" th:value="${genre.id}" th:text="${genre.genreName}"></option>
             </select>
-            <div class="errorteksti" th:if="${errorMessage}" th:text="${errorMessage}"></div>
+            <div class="errorteksti" th:if="${rooliError}" th:text="${rooliError}"></div>
 
             <label class="lomakeotsikko" for="julkaisupaiva">Julkaisupäivä*</label>
             <input class="tekstiboxi" type="date" id="julkaisupaiva" th:field="*{julkaisupaiva}"/>
@@ -62,7 +62,6 @@
           <div class="napit-div">
 
             <input class="l-actionnappula" type="submit" value="Lisää"></input>
-            <input class="p-actionnappula" type="reset" value="Tyhjennä"></input>
             <a class="error-korostus" th:href="@{/games}">Peruuta</a>
           
           </div>

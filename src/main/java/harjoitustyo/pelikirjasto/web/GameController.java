@@ -58,6 +58,7 @@ public class GameController {
     @GetMapping("/games")
     public String gameList(Model model) { 
         model.addAttribute("games", gameRepository.findAll());
+
         return "games";
     }
     
@@ -66,6 +67,7 @@ public class GameController {
     public String addGameForm(Model model) {
         model.addAttribute("game", new Game());
         model.addAttribute("genres", genreRepository.findAll());
+
         return "addGame";
     }
 
@@ -75,9 +77,10 @@ public class GameController {
         
         // Genre kentän validointi
         if (game.getGenretIds() == null || game.getGenretIds().isEmpty()) {
-            model.addAttribute("errorMessage", "Valitse vähintään yksi genre");
+            model.addAttribute("rooliError", "Valitse vähintään yksi genre");
             model.addAttribute("game", game);
             model.addAttribute("genres", genreRepository.findAll());
+
             return "addGame";
         }
         
@@ -85,10 +88,11 @@ public class GameController {
         if (result.hasErrors()) {
             model.addAttribute("game", game);
             model.addAttribute("genres", genreRepository.findAll());
+
             return "addGame";
         }
 
-        // 
+        // Muuttaa ID:t genre-olioiksi
         Set<Genre> selectedGenres = new HashSet<>();
         for (Long id : game.getGenretIds()) {
             genreRepository.findById(id).ifPresent(selectedGenres::add);
@@ -97,6 +101,7 @@ public class GameController {
 
         // Peli tallennetaan
         gameRepository.save(game);
+
         return "redirect:/games";
     }
 
@@ -105,6 +110,7 @@ public class GameController {
     @GetMapping("/deleteGame/{id}")
     public String deleteGame(@PathVariable Long id) {
         gameRepository.deleteById(id);
+
         return "redirect:/games";
     }
 
@@ -114,7 +120,7 @@ public class GameController {
     public String editGame(@PathVariable Long id, Model model) {
         Game game = gameRepository.findById(id).orElseThrow();
         
-        // 
+        // Muuttaa genre-oliot takaisin ID muotoon
         Set<Long> ids = game.getGenret().stream()
                             .map(Genre::getId)
                             .collect(Collectors.toSet());
@@ -122,21 +128,33 @@ public class GameController {
         
         model.addAttribute("game", game);
         model.addAttribute("genres", genreRepository.findAll());
+
         return "editGame";
     }
 
     // Hae pelejä tietokannasta
     @GetMapping("/gameInfo")
-    public String gameInfo(@RequestParam(name = "gameId", required = false) Long gameId, Model model) {
+    public String gameInfo(@RequestParam(required = false) String gameId, Model model) {
         
-        model.addAttribute("games", gameRepository.findAll());
+        // Pelit aakkosjärjestyksessä
+        model.addAttribute("games", gameRepository.findAllByOrderByNimiAsc());
 
+        // Säilyttää valinnan
+        model.addAttribute("selectedGameId", gameId);
+
+        // Tarkistetaan onko käyttäjä tehnyt hakua
         if (gameId != null) {
-            Game selectedGame = gameRepository.findById(gameId).orElse(null);
-            model.addAttribute("selectedGame", selectedGame);
+
+            if (gameId.isBlank()) {
+                model.addAttribute("hakuError", "Valitse ensin peli");
+            } else {
+                Long id = Long.valueOf(gameId);
+                Game selectedGame = gameRepository.findById(id).orElse(null);
+                model.addAttribute("selectedGame", selectedGame);
+            }
         }
 
         return "gameInfo";
-    }
+    }     
   
 }

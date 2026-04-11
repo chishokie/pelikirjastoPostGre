@@ -3,7 +3,6 @@ package harjoitustyo.pelikirjasto.domain;
 import java.time.LocalDate;
 import java.util.HashSet;
 import java.util.Set;
-import java.util.stream.Collectors;
 
 import org.springframework.format.annotation.DateTimeFormat;
 
@@ -54,8 +53,10 @@ public class Game {
         inverseJoinColumns = @JoinColumn(name = "genre_id")
     )
     
+    // Genre-oliot
     private Set<Genre> genret = new HashSet<>();
 
+    // Lomaketta varten
     @Transient
     private Set<Long> genretIds = new HashSet<>();
 
@@ -117,13 +118,6 @@ public class Game {
 
     public void setGenret(Set<Genre> genret) {
         this.genret = genret;
-    }
-
-    public String getGenretNames() {
-        return genret.stream()
-                     .map(Genre::getGenreName)
-                     .sorted()
-                     .collect(Collectors.joining(", "));
     }
 
     public Set<Long> getGenretIds() {

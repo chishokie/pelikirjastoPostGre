@@ -37,6 +37,7 @@ public class UserController {
     @GetMapping("/users")
     public String users(Model model) {
         model.addAttribute("users", userRepository.findAll());
+        
         return "users";
     }
 
@@ -46,6 +47,7 @@ public class UserController {
     public String editUser(@PathVariable("id") Long id, Model model) {
         model.addAttribute("user", userRepository.findById(id).orElse(new AppUser()));
         model.addAttribute("roles", roleRepository.findAll());
+
         return "editUser";
     }
 
@@ -67,7 +69,7 @@ public class UserController {
 
             model.addAttribute("user", user);
             model.addAttribute("roles", roleRepository.findAll());
-            model.addAttribute("dateError", "Syntymäaika ei voi olla tulevaisuudessa");
+            model.addAttribute("syntymaaikaError", "Syntymäaika ei voi olla tulevaisuudessa");
 
             return "editUser";
         }
@@ -84,6 +86,17 @@ public class UserController {
             existing.setSalasana(passwordEncoder.encode(user.getSalasana()));
         }
 
+        if (user.getRooli() == null ||
+            user.getRooli().getRoleName() == null ||
+            user.getRooli().getRoleName().isBlank()) {
+
+            model.addAttribute("roles", roleRepository.findAll());
+            model.addAttribute("user", user);
+            model.addAttribute("rooliError", "Valitse rooli");
+
+            return "editUser";
+        }
+
         userRepository.save(existing);
 
         return "redirect:/users";
@@ -94,6 +107,7 @@ public class UserController {
     @GetMapping("/deleteUser/{id}")
     public String deleteUser(@PathVariable Long id) {
         userRepository.deleteById(id);
+
         return "redirect:/users";
     }
 
@@ -113,15 +127,7 @@ public class UserController {
     @PostMapping("/register")
     public String registerUser(@Valid @ModelAttribute("signupform") SignUpForm signUpForm, BindingResult result, Model model) {
         
-        // Tarkistaa onko syntymäaika tulevaisuudessa
-        if (signUpForm.getSyntymaaika() != null &&
-            signUpForm.getSyntymaaika().isAfter(java.time.LocalDate.now())) {
 
-            result.rejectValue("syntymaaika", "error.syntymaaika", "Syntymäaika ei voi olla tulevaisuudessa");
-
-            model.addAttribute("signupform", signUpForm);
-            return "signUp";
-        }
 
         // Tarkistaa onko käyttäjänimi uniikki
         if (userRepository.findByKayttajanimi(signUpForm.getKayttajanimi()) != null) {
@@ -135,9 +141,19 @@ public class UserController {
             result.rejectValue("salasanaCheck", "err.salasanaCheck", "Salasanat eivät täsmää");
         }
 
+        // Tarkistaa onko syntymäaika tulevaisuudessa
+        if (signUpForm.getSyntymaaika() != null &&
+            signUpForm.getSyntymaaika().isAfter(java.time.LocalDate.now())) {
+
+            result.rejectValue("syntymaaika", "error.syntymaaika", "Syntymäaika ei voi olla tulevaisuudessa");
+
+            model.addAttribute("signupform", signUpForm);
+
+            return "signUp";
+        }
+
         // Jos virheitä -> takaisin
         if (result.hasErrors()) {
-            model.addAttribute("signupform", signUpForm);
             return "signUp";
         }
 
@@ -162,7 +178,7 @@ public class UserController {
     public String signin(@RequestParam(required = false) String error, @RequestParam(required = false) String logout, Model model) {
         // "Väärä käyttäjänimi tai salasana" viesti
         if (error != null) {
-            model.addAttribute("loginError", "Väärä käyttäjänimi tai salasana");
+            model.addAttribute("signInError", "Väärä käyttäjänimi tai salasana");
         }
 
         return "signIn";
@@ -174,12 +190,12 @@ public class UserController {
         
         // "Sinut on kirjattu ulos" viesti
         if (logout != null) {
-            model.addAttribute("logoutMessage", "Sinut on kirjattu ulos");
+            model.addAttribute("signOutMessage", "Sinut on kirjattu ulos");
         }
 
-        // "successMessage", "Tili luotu onnistuneesti" viesti
+        // "Tili luotu onnistuneesti" viesti
         if (success != null) {
-            model.addAttribute("successMessage", "Tili luotu onnistuneesti");
+            model.addAttribute("tiliLuotuMessage", "Tili luotu onnistuneesti");
         }
 
         return "index";

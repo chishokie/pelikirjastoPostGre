@@ -28,7 +28,7 @@
             <label class="lomakeotsikko" for="salasana">Salasana*</label>
             <input class="tekstiboxi" type="password" name="password"/>
             
-            <div th:if="${loginError}" class="e" th:text="${loginError}"></div>
+            <div th:if="${signInError}" class="e" th:text="${signInError}"></div>
 
             <div class="napit-div">
                 <input class="l-actionnappula" type="submit" value="Kirjaudu"></input>

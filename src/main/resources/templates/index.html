@@ -23,8 +23,8 @@
 
         <p class="tietoteksti">Kirjaudu sisään lisätäksesi pelejä pelikirjastoon. Voit myös luoda tilin jos sinulla ei ole tiliä</p>
         
-        <p th:if="${logoutMessage}" th:text="${logoutMessage}" class="kirjattuulos-teksti"></p>
-        <p th:if="${successMessage}" th:text="${successMessage}" class="kirjattuulos-teksti"></p>
+        <p th:if="${signOutMessage}" th:text="${signOutMessage}" class="kirjattuulos-teksti"></p>
+        <p th:if="${tiliLuotuMessage}" th:text="${tiliLuotuMessage}" class="kirjattuulos-teksti"></p>
         
         <div class="index-nappulat" >
             <a th:href="@{/signin}" class="p-actionnappula kirjautumisnappulat">Kirjaudu sisään</a>

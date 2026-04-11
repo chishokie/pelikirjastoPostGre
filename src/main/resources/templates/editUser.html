@@ -57,18 +57,19 @@
 
             <label class="lomakeotsikko" for="syntymaaika">Syntymäaika*</label>
             <input class="tekstiboxi" type="date" id="syntymaaika" th:field="*{syntymaaika}"/>
-            <div class="errorteksti" th:if="${dateError}" th:text="${dateError}"></div>
+            <div class="errorteksti" th:if="${syntymaaikaError}" th:text="${syntymaaikaError}"></div>
 
             <label class="lomakeotsikko" for="role">Rooli</label>
             <select class="hakuboxi2" th:field="*{rooli}">                 
                 <option class="dropdown" value="">Valitse rooli</option >
                 <option th:each="role : ${roles}" th:value="${role.id}" th:text="${role.roleName}"></option>
             </select>
+            <div class="errorteksti" th:if="${rooliError}" th:text="${rooliError}"></div>
+
 
           <div class="napit-div">
 
             <input class="p-actionnappula" type="submit" value="Tallenna"></input>
-            <input class="l-actionnappula" type="reset" value="Tyhjennä"></input>
             <a th:href="@{/users}" class="error-korostus">Peruuta</a>
 
           </div>

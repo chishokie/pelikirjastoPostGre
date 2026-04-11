@@ -34,25 +34,31 @@
       <div class="gemeinfosivu">
 
       <div class="gameinfootsikko"><h1>Opi peleistä</h1></div>
+          
+      <form class="gameinfo" th:action="@{/gameInfo}" method="get">
+        
+        <select class="hakuboxi" name="gameId">
+            <option class="dropdown" value="">Valitse peli</option >
+            <option th:each="game : ${games}" th:value="${game.id}" th:text="${game.nimi}" th:selected="${selectedGameId != null and selectedGameId == game.id.toString()}"></option>
+        </select>
+            
+        <div class="hae-div"><input class="l-actionnappula" type="submit" value="Hae"/></div>
+        
+        <div class="errorteksti infoerror" th:if="${hakuError}" th:text="${hakuError}"></div>
 
-        <form class="gameinfo" th:action="@{/gameInfo}" method="get">
+        <div th:if="${selectedGame != null}" class="game-details">
+            <h2 th:text="${selectedGame.nimi}"></h2>
+            <p><b>Kehittäjä:</b> <span th:text="${selectedGame.kehittaja}"></span></p>
+            <p><b>Julkaisija:</b> <span th:text="${selectedGame.julkaisija}"></span></p>
+            <p><b>Genre:</b>
+                <span th:each="genre, iter : ${selectedGame.genret}">
+                    <span th:text="${genre.genreName}"></span><span th:if="${!iter.last}">, </span>
+                </span>
+            </p>
+            <p><b>Julkaisupäivä:</b> <span th:text="${#temporals.format(selectedGame.julkaisupaiva, 'dd.MM.yyyy')}"></span></p>
+        </div>
             
-            <select class="hakuboxi" name="gameId">
-                <option class="dropdown" value="">Valitse peli</option >
-                <option th:each="game : ${games}" th:value="${game.id}" th:text="${game.nimi}"></option>
-            </select>
-            
-            <div class="hae-div"><input class="l-actionnappula" type="submit" value="Hae"/></div>
- 
-            <div th:if="${selectedGame != null}" class="game-details">
-                <h2 th:text="${selectedGame.nimi}"></h2>
-                <p><b>Kehittäjä:</b> <span th:text="${selectedGame.kehittaja}"></span></p>
-                <p><b>Julkaisija:</b> <span th:text="${selectedGame.julkaisija}"></span></p>
-                <p><b>Genre:</b> <span th:text="${selectedGame.genretNames}"></span></p>
-                <p><b>Julkaisupäivä:</b> <span th:text="${#temporals.format(selectedGame.julkaisupaiva, 'dd.MM.yyyy')}"></span></p>
-            </div>
-            
-        </form>
+      </form>
 
       </div>
 
