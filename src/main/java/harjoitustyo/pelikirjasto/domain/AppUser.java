@@ -8,6 +8,7 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Past;
+import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -19,7 +20,7 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
 @Entity
-@Table(name = "user_table")
+@Table(name = "users")
 public class AppUser {
     // Käyttäjän id, tietokanta generoi
     @Id
@@ -30,28 +31,28 @@ public class AppUser {
     // Käyttäjän käyttäjänimi, pakollinen, 3-25 merkkiä, uniikki
     @NotBlank (message = "Pakollinen kenttä")
     @Size(min = 3, max = 25, message = "Käyttäjänimen pituus on oltava 3-25 merkkiä")
-    @Column(name = "kayttajanimi", nullable = false, unique = true)
+    @Column(nullable = false, unique = true)
     private String kayttajanimi;
 
-    // Käyttäjän salasana, pakollinen, 8-25 merkkiä
+    // Käyttäjän salasana, pakollinen, 5-25 merkkiä
     @NotBlank (message = "Pakollinen kenttä")
-    @Size(min = 8, message = "Salasanan pituus on oltava vähintään 8 merkkiä")
-    @Column(name = "salasana", nullable = false)
+    @Size(min = 5, max = 255, message = "Salasanan pituus on oltava vähintään 5 merkkiä")
+    @Column(nullable = false)
     private String salasana;
 
     // Käyttäjän etunimi, pakollinen
     @NotBlank (message = "Pakollinen kenttä")
-    @Column(name = "etunimi", nullable = false)
+    @Column(nullable = false)
     private String etunimi;
 
     // Käyttäjän sukunimi, pakollinen
     @NotBlank (message = "Pakollinen kenttä")
-    @Column(name = "sukunimi", nullable = false)
+    @Column(nullable = false)
     private String sukunimi;
 
     // Käyttäjän syntymäaika, pakollinen, suomalainen muoto, pitää olla menneisyydessä
     @NotNull (message = "Pakollinen kenttä")
-    @Column(name = "syntymaaika", nullable = false)
+    @Column(nullable = false)
     @Past(message = "Syntymäaika ei voi olla tulevaisuudessa")
     @DateTimeFormat(pattern = "yyyy-MM-dd")
     private LocalDate syntymaaika;

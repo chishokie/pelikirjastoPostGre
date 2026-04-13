@@ -24,7 +24,7 @@
         </nav>
         
         <nav class="signoutnappi painikkeet">
-            <a th:href="@{/logout}" class="signoutkorostus">Kirjaudu ulos</a>
+            <a th:href="@{/index?logout}" class="signoutkorostus">Kirjaudu ulos</a>
         </nav>
 
     </header>
@@ -42,10 +42,12 @@
             <label class="lomakeotsikko" for="kayttajanimi">Käyttäjänimi*</label>
             <input class="tekstiboxi" type="text" id="kayttajanimi" th:field="*{kayttajanimi}"/>
             <div class="errorteksti" th:if="${#fields.hasErrors('kayttajanimi')}" th:errors="*{kayttajanimi}"></div>
-            
+            <div class="errorteksti" th:if="${kayttajanimiError}" th:text="${kayttajanimiError}"></div>
+
             <label class="lomakeotsikko" for="salasana">Uusi salasana*</label>
             <input class="tekstiboxi" type="password" id="salasana" th:field="*{salasana}" placeholder="Jätä tyhjäksi jos et vaihda salasanaa" autocomplete="new-password"/>
             <div class="errorteksti" th:if="${#fields.hasErrors('salasana')}" th:errors="*{salasana}"></div>
+            <div class="errorteksti" th:if="${salasanaError}" th:text="${salasanaError}"></div>
 
             <label class="lomakeotsikko" for="etunimi">Etunimi*</label>
             <input class="tekstiboxi" type="text" id="etunimi" th:field="*{etunimi}"/>

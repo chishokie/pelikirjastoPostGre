@@ -11,14 +11,14 @@ import jakarta.validation.constraints.NotBlank;
 @Entity
 @Table(name = "roles")
 public class Role {
-    // Roolin id, generoituu automaattisesti
+    // Roolin id, tietokanta generoi
     @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
-    @Column(name = "role_id")
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "role_id", nullable = false, updatable = false)
     private Long id;
 
     // Roolin nimi, pakollinen, uniikki
-    @Column(unique = true)
+    @Column(name = "role_name", unique = true, nullable = false)
     @NotBlank (message = "Pakollinen kenttä")
     private String roleName;
 

@@ -19,36 +19,42 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.JoinTable;
 import jakarta.persistence.ManyToMany;
+import jakarta.persistence.Table;
 
 @Entity
+@Table(name = "games")
 public class Game {
-    // Pelin id, generoituu automaattisesti
+    // Pelin id, tietokanta generoi
     @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
-    @Column(name = "game_id")
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "game_id", nullable = false, updatable = false)
     private Long id;
 
     // Pelin nimi, pakollinen
     @NotBlank (message = "Pakollinen kenttä")
+    @Column(nullable = false)
     private String nimi;
 
     // Pelin kehittäjä, pakollinen
     @NotBlank (message = "Pakollinen kenttä")
+    @Column(nullable = false)
     private String kehittaja;
 
     // Pelin julkaisija, pakollinen
     @NotBlank (message = "Pakollinen kenttä")
+    @Column(nullable = false)
     private String julkaisija;
 
     // Pelin julkaisupäivä, pakollinen, suomalainen muoto
     @NotNull (message = "Pakollinen kenttä")
+    @Column(nullable = false)
     @DateTimeFormat(pattern = "yyyy-MM-dd")
     private LocalDate julkaisupaiva;
 
     // ManyToMany suhde genreihin ja välitaulu
     @ManyToMany(fetch = FetchType.EAGER)
     @JoinTable(
-        name = "game_genre",
+        name = "games_genres",
         joinColumns = @JoinColumn(name = "game_id"),
         inverseJoinColumns = @JoinColumn(name = "genre_id")
     )

@@ -2,6 +2,7 @@ package harjoitustyo.pelikirjasto.web;
 
 import java.util.Optional;
 
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -36,12 +37,14 @@ public class RestGameController {
     }
 
     // Lisää peli
+    @PreAuthorize("hasAnyRole('ADMIN', 'MODERATOR')")
     @PostMapping("/gamelist")
     public Game saveGame(@RequestBody Game game) {
         return gameRepository.save(game);
     }
 
     // Muokkaa peliä
+    @PreAuthorize("hasAnyRole('ADMIN', 'MODERATOR')")
     @PutMapping("/gamelist/{id}")
     public Game saveEditedGame(@RequestBody Game editedGame, @PathVariable Long id) {
         editedGame.setId(id);
@@ -49,6 +52,7 @@ public class RestGameController {
     }
 
     // Poista peli
+    @PreAuthorize("hasAnyRole('ADMIN', 'MODERATOR')")
     @DeleteMapping("/gamelist/{id}")
     public Iterable<Game> deleteGame(@PathVariable Long id) {
         gameRepository.deleteById(id);

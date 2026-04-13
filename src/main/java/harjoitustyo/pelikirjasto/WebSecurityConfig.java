@@ -36,12 +36,8 @@ public class WebSecurityConfig {
             // URL käyttöoikeudet
             .authorizeHttpRequests( authorize -> authorize
                     .requestMatchers("/css/**", "/images/**").permitAll()
-                    .requestMatchers("/api/games/**").permitAll()
-                    .requestMatchers("/api/users/**").permitAll()
                     .requestMatchers("/h2-console/**").permitAll()
-                    .requestMatchers("/gamelist/**").permitAll()
-                    .requestMatchers("/userlist/**").permitAll()
-                    .requestMatchers("/index", "/signin", "/signup", "/register").permitAll()
+                    .requestMatchers("/index", "/signin", "/signup", "/register", "/signout").permitAll()
                     .requestMatchers("/users/**").hasRole("ADMIN")
                     .anyRequest().authenticated()
             )
@@ -64,7 +60,6 @@ public class WebSecurityConfig {
 
             // Ulos kirjautuminen
             .logout(logout -> logout
-                .logoutSuccessUrl("/index")
                 .logoutSuccessUrl("/index?logout")
                 .permitAll())
 

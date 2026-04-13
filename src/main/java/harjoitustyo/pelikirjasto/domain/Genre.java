@@ -11,14 +11,14 @@ import jakarta.validation.constraints.NotBlank;
 @Entity
 @Table(name = "genres")
 public class Genre {
-    // Genren id, generoituu automaattisesti
+    // Genren id, tietokanta generoi
     @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
-    @Column(name = "genre_id")
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "genre_id", nullable = false, updatable = false)
     private Long id;
     
     // Genren nimi, pakollinen, uniikki
-    @Column(unique = true)
+    @Column(name = "genre_name", unique = true, nullable = false)
     @NotBlank (message = "Pakollinen kenttä")
     private String genreName;
 
