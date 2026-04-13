@@ -15,6 +15,7 @@ import harjoitustyo.pelikirjasto.domain.AppUser;
 import harjoitustyo.pelikirjasto.domain.AppUserRepository;
 
 @RestController
+@PreAuthorize("hasAnyRole('ADMIN')")
 public class RestUserController {
     private final AppUserRepository userRepository;
 

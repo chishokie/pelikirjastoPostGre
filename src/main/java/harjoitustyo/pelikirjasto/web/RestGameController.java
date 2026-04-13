@@ -37,7 +37,6 @@ public class RestGameController {
     }
 
     // Lisää peli
-    @PreAuthorize("hasAnyRole('ADMIN', 'MODERATOR')")
     @PostMapping("/gamelist")
     public Game saveGame(@RequestBody Game game) {
         return gameRepository.save(game);

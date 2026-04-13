@@ -17,12 +17,12 @@ public class SignUpForm {
 
     // Käyttäjän salasana, pakollinen, 8-25 merkkiä
     @NotBlank (message = "Pakollinen kenttä")
-    @Size(min = 8, message = "Salasanan pituus on oltava vähintään 8 merkkiä")
+    @Size(min = 5, max = 255, message = "Salasanan pituus on oltava vähintään 5 merkkiä")
     private String salasana = "";
 
     // Käyttäjän salasanan tarkistus, pakollinen, 8-25 merkkiä, sama kuin salasana
     @NotBlank (message = "Pakollinen kenttä")
-    @Size(min = 8, message = "Salasanan pituus on oltava vähintään 8 merkkiä")
+    @Size(min = 5, max = 255, message = "Salasanan pituus on oltava vähintään 5 merkkiä")
     private String salasanaCheck = "";
 
     // Käyttäjän etunimi, pakollinen
