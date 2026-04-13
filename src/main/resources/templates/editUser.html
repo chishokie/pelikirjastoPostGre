@@ -18,9 +18,9 @@
         
         <nav class="etusivu-nav painikkeet"> 
             <a th:href="@{/home}" class="korostus1">Etusivu</a>
-            <a th:href="@{/games}" class="korostus">Pelikirjasto</a>
+            <a th:href="@{/games}" class="korostus1">Pelikirjasto</a>
             <a th:href="@{/gameInfo}" class="korostus1">Peli Info</a>
-            <a sec:authorize="hasRole('ADMIN')" th:href="@{/users}" class="korostus1">Käyttäjät</a>
+            <a sec:authorize="hasRole('ADMIN')" th:href="@{/users}" class="korostus">Käyttäjät</a>
         </nav>
         
         <nav class="signoutnappi painikkeet">
