@@ -31,7 +31,7 @@ public class PelikirjastoApplication {
 		SpringApplication.run(PelikirjastoApplication.class, args);
 	}
 
-	@Bean
+	/* @Bean
 	@Transactional
 	public CommandLineRunner demo(GameRepository gameRepository, AppUserRepository userRepository, RoleRepository roleRepository, GenreRepository genreRepository) {
 		return (args) -> {
@@ -220,7 +220,8 @@ public class PelikirjastoApplication {
 			gameRepository.save(sonsForest);
 
 			Game valheim = new Game(
-				"Valheim", "Iron Gate AB",
+				"Valheim", 
+				"Iron Gate AB",
 				"Coffee Stain Publishing",
 				LocalDate.of(2021, 2, 2));
 			valheim.getGenret().add(survival);
@@ -294,5 +295,5 @@ public class PelikirjastoApplication {
     			log.info(user.toString());
 			}
 		};
-	}
+	} */
 }

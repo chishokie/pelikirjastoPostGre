@@ -15,7 +15,6 @@ import harjoitustyo.pelikirjasto.domain.AppUser;
 import harjoitustyo.pelikirjasto.domain.AppUserRepository;
 
 @RestController
-@PreAuthorize("hasAnyRole('ADMIN')")
 public class RestUserController {
     private final AppUserRepository userRepository;
 
@@ -25,14 +24,12 @@ public class RestUserController {
     }
 
     // Käyttäjien listaus
-    @PreAuthorize("hasAnyRole('ADMIN')")
     @GetMapping("/userlist")
     public Iterable<AppUser> findAllUsers() {
         return userRepository.findAll();
     }
 
     // Tietyn käyttäjän listaus
-    @PreAuthorize("hasAnyRole('ADMIN')")
     @GetMapping("/userlist/{id}")
     public Optional<AppUser> findById(@PathVariable("id") Long id) {
         return userRepository.findById(id);

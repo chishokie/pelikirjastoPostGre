@@ -113,7 +113,7 @@ public class UserController {
 
     // Luo tili
     @GetMapping("/signup")
-    public String signUpForm(Model model) {
+    public String signUp(Model model) {
         
         // Uusi lomake
         if (!model.containsAttribute("signupform")) {
@@ -125,10 +125,8 @@ public class UserController {
 
     // Rekisteröinti
     @PostMapping("/register")
-    public String registerUser(@Valid @ModelAttribute("signupform") SignUpForm signUpForm, BindingResult result, Model model) {
+    public String register(@Valid @ModelAttribute("signupform") SignUpForm signUpForm, BindingResult result, Model model) {
         
-
-
         // Tarkistaa onko käyttäjänimi uniikki
         if (userRepository.findByKayttajanimi(signUpForm.getKayttajanimi()) != null) {
             model.addAttribute("signupform", signUpForm);
@@ -173,9 +171,9 @@ public class UserController {
         return "redirect:/index?success";
     }
 
-    // Sisään kirjautuminen
     @GetMapping("/signin")
-    public String signin(@RequestParam(required = false) String error, @RequestParam(required = false) String logout, Model model) {
+    public String signIn(@RequestParam(required = false) String error, Model model) {
+        
         // "Väärä käyttäjänimi tai salasana" viesti
         if (error != null) {
             model.addAttribute("signInError", "Väärä käyttäjänimi tai salasana");

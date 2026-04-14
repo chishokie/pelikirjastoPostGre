@@ -37,6 +37,8 @@ public class WebSecurityConfig {
             .authorizeHttpRequests( authorize -> authorize
                     .requestMatchers("/css/**", "/images/**").permitAll()
                     .requestMatchers("/h2-console/**").permitAll()
+                    .requestMatchers("/gamelist").permitAll()
+                    .requestMatchers("/userlist").permitAll()
                     .requestMatchers("/index", "/signin", "/signup", "/register", "/signout").permitAll()
                     .requestMatchers("/users/**").hasRole("ADMIN")
                     .anyRequest().authenticated()

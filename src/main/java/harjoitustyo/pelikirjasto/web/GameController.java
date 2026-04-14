@@ -56,7 +56,7 @@ public class GameController {
 
     // Lista peleistä
     @GetMapping("/games")
-    public String gameList(Model model) { 
+    public String games(Model model) { 
         model.addAttribute("games", gameRepository.findAll());
 
         return "games";
@@ -64,7 +64,7 @@ public class GameController {
     
     // Lomake uuden pelin lisäämiseen
     @GetMapping("/addGame")
-    public String addGameForm(Model model) {
+    public String addGame(Model model) {
         model.addAttribute("game", new Game());
         model.addAttribute("genres", genreRepository.findAll());
 
