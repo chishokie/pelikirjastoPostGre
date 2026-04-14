@@ -1,13 +1,3 @@
--- Poistetaan taulut oikeassa järjestyksessä riippuvuuksien takia
-DROP TABLE IF EXISTS games;
-DROP TABLE IF EXISTS genres;
-DROP TABLE IF EXISTS users;
-DROP TABLE IF EXISTS roles;
-DROP TABLE IF EXISTS games_genres;
-
-
-
--- Luodaan games taulu --
 CREATE TABLE games (
     game_id BIGSERIAL PRIMARY KEY,
     nimi VARCHAR(100) NOT NULL,
@@ -16,7 +6,6 @@ CREATE TABLE games (
     julkaisupaiva DATE NOT NULL
 );
 
--- Lisätään rivit taulukkoon --
 INSERT INTO games (nimi, kehittaja, julkaisija, julkaisupaiva) VALUES
 ('PEAK', 'Team PEAK', 'Aggro Crab, Landfall', '2025-06-16'),
 ('Stardew Valley', 'ConcernedApe', 'ConcernedApe', '2016-02-26'),
@@ -39,13 +28,11 @@ INSERT INTO games (nimi, kehittaja, julkaisija, julkaisupaiva) VALUES
 
 
 
--- Luodaan genres taulu --
 CREATE TABLE genres (
     genre_id BIGSERIAL PRIMARY KEY,
     genre_name VARCHAR(50) NOT NULL
 );
 
--- Lisätään rivit taulukkoon --
 INSERT INTO genres (genre_name) VALUES
 ('Multiplayer'),
 ('Farming Sim'),
@@ -58,13 +45,11 @@ INSERT INTO genres (genre_name) VALUES
 
 
 
--- Luodaan roles taulu --
 CREATE TABLE roles (
     role_id BIGSERIAL PRIMARY KEY,
     role_name VARCHAR(10) NOT NULL
 );
 
--- Lisätään rivit taulukkoon --
 INSERT INTO roles (role_name) VALUES
 ('USER'),
 ('MODERATOR'),
@@ -72,7 +57,6 @@ INSERT INTO roles (role_name) VALUES
 
 
 
--- Luodaan users taulu --
 CREATE TABLE users (
     user_id BIGSERIAL PRIMARY KEY,
     kayttajanimi VARCHAR(25) NOT NULL,
@@ -83,7 +67,6 @@ CREATE TABLE users (
     role_id BIGINT REFERENCES roles(role_id)
 );
 
--- Lisätään rivit taulukkoon --
 INSERT INTO users (kayttajanimi, salasana, etunimi, sukunimi, syntymaaika, role_id) VALUES
 ('admin', '$2a$10$080j4KyO4tw/egbGiOYf1OODOSpbCmzH4Cae0CoSiFHEH9iDrGY3i', 'Matti', 'Meikäläinen', '2000-01-01', 3),
 ('admin2', '$2a$10$nnLQ3KnBh80elNdWOWhmJ.cOth9ebvOykRMvm7fY4a5GTqjgK2eya', 'Maija', 'Mehiläinen', '1995-05-20', 3),
@@ -94,7 +77,6 @@ INSERT INTO users (kayttajanimi, salasana, etunimi, sukunimi, syntymaaika, role_
 
 
 
--- Luodaan games_genres välitaulu --
 CREATE TABLE games_genres (
     game_id BIGINT NOT NULL,
     genre_id BIGINT NOT NULL,
@@ -103,41 +85,22 @@ CREATE TABLE games_genres (
     FOREIGN KEY (genre_id) REFERENCES genres(genre_id)
 );
 
--- Lisätään rivit taulukkoon --
 INSERT INTO games_genres (game_id, genre_id) VALUES
--- PEAK --
 (1, 1),
--- Stardew Valley --
 (2, 2),
--- Raft --
 (3, 3), (3, 1), (3, 6),
--- R.E.P.O. --
 (4, 1), (4, 4),
--- Little Nightmares --
 (5, 4), (5, 7),
--- Little Nightmares II --
 (6, 4), (6, 7),
--- Counter-Strike 2 --
 (7, 5),
--- Apex Legends --
 (8, 5),
--- Stray --
 (9, 6), (9, 7),
--- Unpacking --
 (10, 7),
--- Portal --
 (11, 8), (11, 7),
--- Portal 2 --
 (12, 8), (12, 1),
--- Hello Kitty Island Adventure --
 (13, 6),
--- Lethal Company --
 (14, 1), (14, 4),
--- The Planet Crafter --
 (15, 3), (15, 1), (15, 6),
--- The Forest --
 (16, 3), (16, 1), (16, 6),
--- Sons of the Forest --
 (17, 3), (17, 1), (17, 6),
--- Valheim --
 (18, 3), (18, 1), (18, 6);
