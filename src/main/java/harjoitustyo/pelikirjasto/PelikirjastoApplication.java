@@ -31,7 +31,7 @@ public class PelikirjastoApplication {
 		SpringApplication.run(PelikirjastoApplication.class, args);
 	}
 
-	/* @Bean
+	@Bean
 	@Transactional
 	public CommandLineRunner demo(GameRepository gameRepository, AppUserRepository userRepository, RoleRepository roleRepository, GenreRepository genreRepository) {
 		return (args) -> {
@@ -294,5 +294,5 @@ public class PelikirjastoApplication {
     			log.info(user.toString());
 			}
 		};
-	} */
+	}
 }
